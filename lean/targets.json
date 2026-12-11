@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015934-9831-AsgarliYipConjecture14AffineMaximumCliques",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X=\\operatorname{PP}(q,2d,I)$ be a semi-primitive pseudo-Paley graph with $q=p^{2rt}$ and $r$ even. If its clique number satisfies $\\omega(X)=\\sqrt{q}=p^{rt}$, then every maximum clique $A$ of $X$ is an $\\mathbb{F}_{p^t}$-affine subspace of $\\mathbb{F}_q$. Thus for each such $A$ there are $a\\in\\mathbb{F}_q$ and an $\\mathbb{F}_{p^t}$-linear subspace $V$ of $\\mathbb{F}_q$ such that $A=a+V$, where $\\mathbb{F}_{p^t}$ is the unique subfield of order $p^t$.",
+          "title": "Asgarli–Yip Conjecture 1.4 on affine maximum cliques in pseudo-Paley graphs",
+          "value": "The conjecture would identify the structure of every maximum clique in a semi-primitive pseudo-Paley graph that attains the square-root bound in the even-parameter case."
+        },
+        "zh": {
+          "statement": "设 $X=\\operatorname{PP}(q,2d,I)$ 是半本原伪 Paley 图，其中 $q=p^{2rt}$ 且 $r$ 为偶数。若团数 $\\omega(X)=\\sqrt{q}=p^{rt}$，则 $X$ 的每个最大团 $A$ 都是 $\\mathbb{F}_q$ 中的 $\\mathbb{F}_{p^t}$ 仿射子空间。也就是说，对每个这样的 $A$，都存在 $a\\in\\mathbb{F}_q$ 和 $\\mathbb{F}_q$ 的一个 $\\mathbb{F}_{p^t}$ 线性子空间 $V$，使得 $A=a+V$。这里 $\\mathbb{F}_{p^t}$ 是 $\\mathbb{F}_q$ 中唯一含 $p^t$ 个元素的子域。",
+          "title": "Asgarli–Yip 关于伪 Paley 图最大团仿射结构的猜想 1.4",
+          "value": "该猜想旨在刻画偶数参数情形下，达到平方根上界的半本原伪 Paley 图中每个最大团的结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shamil Asgarli",
+          "Chi Hoi Yip"
+        ],
+        "locator": "Conjecture 1.4 on page 3 of arXiv version 5. Definition 1.1 and equation (1) on pages 1 and 2 specify the graph. Section 2.3 on pages 7 and 8 explains the affine structure.",
+        "path": "README.md",
+        "prior_credit": "Shamil Asgarli and Chi Hoi Yip posed the conjecture. The authors cite A. Blokhuis for the corresponding classification in Paley graphs.",
+        "revision": "a15c1668a27639d42db6bac5ded107325c69b74e",
+        "sha256": "cff4e75ede2150687c598d3d0187f5ef5350d30c2f73449fd3fd825e26833764"
+      },
+      "state": "preparing",
+      "target_digest": "c95f72eb01fd4c11feb0a335ebe656c3d24366fbba102cbebf00d6707af8254c"
+    }
+  }
 }
