@@ -24,6 +24,30 @@
           "value": "该猜想旨在刻画偶数参数情形下，达到平方根上界的半本原伪 Paley 图中每个最大团的结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The class parameter one permits the Paley case and gives least positive exponent one. The minimality premise excludes all smaller positive exponents. Graphs with smaller clique number satisfy the conditional vacuously.",
+        "correspondence": {
+          "conclusion": "Each qualifying clique is the translate of an additive subgroup closed under multiplication by the elements fixed by the power map with exponent p to the power t. These fixed elements form the unique subfield of that order.",
+          "correspondence": "Every vertex subset is finite. A clique with the required cardinality and maximality is exactly a maximum clique in a graph with the required clique number. The pointwise translated membership equivalence gives equality with the original clique.",
+          "definitions": "Definition 1.1 and equation (1) specify the generator, the cyclotomic classes indexed by residues and the additive Cayley graph. Section 2.3 identifies the subfield and the affine meaning of a canonical clique.",
+          "hypotheses": "The target retains the odd prime, positive parameters, even r, minimal positive semi-primitive exponent, group order divisibility, primitive generator and index set of cardinality d. The candidate clique must attain the square-root size and dominate every clique in cardinality.",
+          "reviewer": "site-review-2scjm_NwGtOvYJMClch2HwKynoIeU_16Gba9SdayMJc",
+          "scope": "The target covers the complete original Conjecture 1.4 and its reformulation in Section 2.3. Problem 1.5 asks about existence for a given graph. Conjecture 5.9 classifies specified two-dimensional subspaces.",
+          "source_statement": "Conjecture 1.4 on page 3 states that if the clique number of the specified semi-primitive pseudo-Paley graph with even r equals the square root of its order, then each maximum clique is an affine subspace over the subfield of order p to the power t."
+        },
+        "dependencies": "The target imports Mathlib for finite fields, primitive roots, finite sets and additive subgroups. The paper supplies the graph definition and the subfield interpretation. No result of the two-dimensional classification is needed to interpret the target.",
+        "domains": "Natural numbers encode positive parameters and class indices. The Galois field has the prescribed order. Finite sets encode all cliques, and additive subgroups encode carriers of subspaces with the scalar closure condition.",
+        "evidence": {
+          "audit_sha256": "b5037f9838d9ad79f8ff6213969e4dc6a28de8911ab361235c12fc9050dc16f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13efcb39bfd8d921a88d5243de58ec3274c188c46742fa3d0dd6b71f5dee014f"
+        },
+        "nonvacuity": "For prime three, class parameter one and even parameter two, the least positive exponent is one. Choosing the square class gives the Paley graph on eighty-one vertices. The subfield of order nine is a clique and the square-root bound makes it maximum.",
+        "preparer": "site-publication-a15c1668a27639d42db6bac5ded107325c69b74e",
+        "reviewer": "site-review-2scjm_NwGtOvYJMClch2HwKynoIeU_16Gba9SdayMJc",
+        "source_sha256": "cff4e75ede2150687c598d3d0187f5ef5350d30c2f73449fd3fd825e26833764",
+        "target_digest": "c95f72eb01fd4c11feb0a335ebe656c3d24366fbba102cbebf00d6707af8254c"
+      },
       "source": {
         "authors": [
           "Shamil Asgarli",
@@ -35,7 +59,7 @@
         "revision": "a15c1668a27639d42db6bac5ded107325c69b74e",
         "sha256": "cff4e75ede2150687c598d3d0187f5ef5350d30c2f73449fd3fd825e26833764"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c95f72eb01fd4c11feb0a335ebe656c3d24366fbba102cbebf00d6707af8254c"
     }
   }
