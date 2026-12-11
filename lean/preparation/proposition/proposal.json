@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be an odd prime, let $r$ be a positive even integer, and let $d$ be a positive integer.",
+      "id": "prime-and-parameters",
+      "lean_fragment": "  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →\n    ∀ (r t d : ℕ), 0 < r → Even r → 0 < t → 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $t$ is the least positive integer with $p^t\\equiv-1\\pmod{2d}$. Put $q=p^{2rt}$ and assume $2d\\mid(q-1)$ as in the graph definition.",
+      "id": "least-exponent-and-field-order",
+      "lean_fragment": "      (2 * d ∣ p ^ t + 1) →\n      (∀ s : ℕ, 0 < s → s < t → ¬ (2 * d ∣ p ^ s + 1)) →\n      (2 * d ∣ p ^ (2 * r * t) - 1) →\n      let F := GaloisField p (2 * r * t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a primitive root $g$ of $\\mathbb{F}_q^\\times$ and any $d$-element set $I\\subseteq\\{0,1,\\ldots,2d-1\\}$.",
+      "id": "generator-and-index-set",
+      "lean_fragment": "      ∀ g : F, IsPrimitiveRoot g (p ^ (2 * r * t) - 1) →\n        ∀ I : Finset ℕ, I ⊆ Finset.range (2 * d) → I.card = d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each index $j$ let $C_j=g^j\\langle g^{2d}\\rangle$ and put $D=\\bigcup_{j\\in I} C_j$. The graph $X=\\operatorname{PP}(q,2d,I)$ is the Cayley graph of the additive group of $\\mathbb{F}_q$ with connection set $D$. Distinct vertices $x,y$ are adjacent when $x-y\\in D$.",
+      "id": "classes-and-cayley-cliques",
+      "lean_fragment": "          let isClique : Finset F → Prop := fun A =>\n            ∀ x ∈ A, ∀ y ∈ A, x ≠ y →\n              ∃ j ∈ I, ∃ m : ℕ, x - y = g ^ (j + (2 * d) * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If its clique number satisfies $\\omega(X)=\\sqrt{q}=p^{rt}$, then every maximum clique $A$ of $X$",
+      "id": "maximum-clique-at-the-bound",
+      "lean_fragment": "          ∀ A : Finset F, isClique A → A.card = p ^ (r * t) →\n            (∀ B : Finset F, isClique B → B.card ≤ A.card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every maximum clique $A$ of $X$ is an $\\mathbb{F}_{p^t}$-affine subspace of $\\mathbb{F}_q$. Thus for each such $A$ there are $a\\in\\mathbb{F}_q$ and an $\\mathbb{F}_{p^t}$-linear subspace $V$ of $\\mathbb{F}_q$ such that $A=a+V$, where $\\mathbb{F}_{p^t}$ is the unique subfield of order $p^t$.",
+      "id": "affine-subspace",
+      "lean_fragment": "            ∃ (a : F) (V : AddSubgroup F),\n              (∀ c v : F, c ^ (p ^ t) = c → v ∈ V → c * v ∈ V) ∧\n              (∀ x : F, x ∈ A ↔ x - a ∈ V)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a15c1668a27639d42db6bac5ded107325c69b74e",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines clique membership through differences in the selected cyclotomic classes. It encodes the clique number hypothesis through square-root cardinality and maximality, and expresses the affine conclusion by scalar closure and translation.",
+      "credit": "Shamil Asgarli and Chi Hoi Yip posed Conjecture 1.4 on page 3 of the cited arXiv version. Their Section 2.3 gives its equivalent canonical clique formulation and cites A. Blokhuis for the earlier classification in Paley graphs of square order.",
+      "motivation": "The square-root bound controls clique sizes in semi-primitive pseudo-Paley graphs. When the exponent parameter is even and the bound is attained, the conjecture would describe every extremal clique as a translate of a linear space over the subfield determined by the least positive semi-primitive exponent.",
+      "statement": "Let $X=\\operatorname{PP}(q,2d,I)$ be a semi-primitive pseudo-Paley graph with $q=p^{2rt}$ and $r$ even. If its clique number satisfies $\\omega(X)=\\sqrt{q}=p^{rt}$, then every maximum clique $A$ of $X$ is an $\\mathbb{F}_{p^t}$-affine subspace of $\\mathbb{F}_q$. Thus for each such $A$ there are $a\\in\\mathbb{F}_q$ and an $\\mathbb{F}_{p^t}$-linear subspace $V$ of $\\mathbb{F}_q$ such that $A=a+V$, where $\\mathbb{F}_{p^t}$ is the unique subfield of order $p^t$.",
+      "title": "Asgarli–Yip Conjecture 1.4 on affine maximum cliques in pseudo-Paley graphs"
+    },
+    "zh": {
+      "contribution": "形式化目标用顶点差是否属于所选分圆类定义成团条件，以团的基数达到平方根且任意团的基数不超过它表达极值假设，并以标量封闭性和逐点平移关系表达仿射结论。",
+      "credit": "Shamil Asgarli 和 Chi Hoi Yip 在所引 arXiv 版本第 3 页提出猜想 1.4。原文第 2.3 节给出等价的典范团表述，并引用 A. Blokhuis 关于平方阶 Paley 图最大团的早期分类。",
+      "motivation": "平方根上界控制半本原伪 Paley 图中团的大小。当图阶中的指数参数为偶数且上界达到时，猜想将每个极值团刻画为某个线性子空间的平移。该子空间的标量域由最小正半本原指数确定。",
+      "statement": "设 $X=\\operatorname{PP}(q,2d,I)$ 是半本原伪 Paley 图，其中 $q=p^{2rt}$ 且 $r$ 为偶数。若团数 $\\omega(X)=\\sqrt{q}=p^{rt}$，则 $X$ 的每个最大团 $A$ 都是 $\\mathbb{F}_q$ 中的 $\\mathbb{F}_{p^t}$ 仿射子空间。也就是说，对每个这样的 $A$，都存在 $a\\in\\mathbb{F}_q$ 和 $\\mathbb{F}_q$ 的一个 $\\mathbb{F}_{p^t}$ 线性子空间 $V$，使得 $A=a+V$。这里 $\\mathbb{F}_{p^t}$ 是 $\\mathbb{F}_q$ 中唯一含 $p^t$ 个元素的子域。",
+      "title": "Asgarli–Yip 关于伪 Paley 图最大团仿射结构的猜想 1.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015934-9831-AsgarliYipConjecture14AffineMaximumCliques",
+  "review_scope": {
+    "boundary_cases": "The class parameter one permits the Paley case and gives least positive exponent one. The minimality premise excludes all smaller positive exponents. Graphs with smaller clique number satisfy the conditional vacuously.",
+    "correspondence": {
+      "conclusion": "Each qualifying clique is the translate of an additive subgroup closed under multiplication by the elements fixed by the power map with exponent p to the power t. These fixed elements form the unique subfield of that order.",
+      "correspondence": "Every vertex subset is finite. A clique with the required cardinality and maximality is exactly a maximum clique in a graph with the required clique number. The pointwise translated membership equivalence gives equality with the original clique.",
+      "definitions": "Definition 1.1 and equation (1) specify the generator, the cyclotomic classes indexed by residues and the additive Cayley graph. Section 2.3 identifies the subfield and the affine meaning of a canonical clique.",
+      "hypotheses": "The target retains the odd prime, positive parameters, even r, minimal positive semi-primitive exponent, group order divisibility, primitive generator and index set of cardinality d. The candidate clique must attain the square-root size and dominate every clique in cardinality.",
+      "reviewer": "site-review-2scjm_NwGtOvYJMClch2HwKynoIeU_16Gba9SdayMJc",
+      "scope": "The target covers the complete original Conjecture 1.4 and its reformulation in Section 2.3. Problem 1.5 asks about existence for a given graph. Conjecture 5.9 classifies specified two-dimensional subspaces.",
+      "source_statement": "Conjecture 1.4 on page 3 states that if the clique number of the specified semi-primitive pseudo-Paley graph with even r equals the square root of its order, then each maximum clique is an affine subspace over the subfield of order p to the power t."
+    },
+    "dependencies": "The target imports Mathlib for finite fields, primitive roots, finite sets and additive subgroups. The paper supplies the graph definition and the subfield interpretation. No result of the two-dimensional classification is needed to interpret the target.",
+    "domains": "Natural numbers encode positive parameters and class indices. The Galois field has the prescribed order. Finite sets encode all cliques, and additive subgroups encode carriers of subspaces with the scalar closure condition.",
+    "nonvacuity": "For prime three, class parameter one and even parameter two, the least positive exponent is one. Choosing the square class gives the Paley graph on eighty-one vertices. The subfield of order nine is a clique and the square-root bound makes it maximum.",
+    "preparer": "site-publication-a15c1668a27639d42db6bac5ded107325c69b74e",
+    "reviewer": "site-review-2scjm_NwGtOvYJMClch2HwKynoIeU_16Gba9SdayMJc",
+    "source_sha256": "cff4e75ede2150687c598d3d0187f5ef5350d30c2f73449fd3fd825e26833764",
+    "target_digest": "c95f72eb01fd4c11feb0a335ebe656c3d24366fbba102cbebf00d6707af8254c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Chi Hoi Yip"
+    ],
+    "locator": "Conjecture 1.4 on page 3 of arXiv version 5. Definition 1.1 and equation (1) on pages 1 and 2 specify the graph. Section 2.3 on pages 7 and 8 explains the affine structure.",
+    "path": "README.md",
+    "prior_credit": "Shamil Asgarli and Chi Hoi Yip posed the conjecture. The authors cite A. Blokhuis for the corresponding classification in Paley graphs.",
+    "revision": "a15c1668a27639d42db6bac5ded107325c69b74e",
+    "sha256": "cff4e75ede2150687c598d3d0187f5ef5350d30c2f73449fd3fd825e26833764"
+  },
+  "source_digest": "cff4e75ede2150687c598d3d0187f5ef5350d30c2f73449fd3fd825e26833764",
+  "sources": {
+    "README.md": {
+      "sha256": "cff4e75ede2150687c598d3d0187f5ef5350d30c2f73449fd3fd825e26833764"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →\n    ∀ (r t d : ℕ), 0 < r → Even r → 0 < t → 0 < d →\n      (2 * d ∣ p ^ t + 1) →\n      (∀ s : ℕ, 0 < s → s < t → ¬ (2 * d ∣ p ^ s + 1)) →\n      (2 * d ∣ p ^ (2 * r * t) - 1) →\n      let F := GaloisField p (2 * r * t)\n      ∀ g : F, IsPrimitiveRoot g (p ^ (2 * r * t) - 1) →\n        ∀ I : Finset ℕ, I ⊆ Finset.range (2 * d) → I.card = d →\n          let isClique : Finset F → Prop := fun A =>\n            ∀ x ∈ A, ∀ y ∈ A, x ≠ y →\n              ∃ j ∈ I, ∃ m : ℕ, x - y = g ^ (j + (2 * d) * m)\n          ∀ A : Finset F, isClique A → A.card = p ^ (r * t) →\n            (∀ B : Finset F, isClique B → B.card ≤ A.card) →\n            ∃ (a : F) (V : AddSubgroup F),\n              (∀ c v : F, c ^ (p ^ t) = c → v ∈ V → c * v ∈ V) ∧\n              (∀ x : F, x ∈ A ↔ x - a ∈ V)\n",
+    "state": "preparing",
+    "target_digest": "c95f72eb01fd4c11feb0a335ebe656c3d24366fbba102cbebf00d6707af8254c"
+  },
+  "target_id": "proposition"
+}
